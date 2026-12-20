@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAT &amp; Sales Tax Reverse Calculator + Currency FX Margin Calculator | Freelance Fee &amp; Tax Calc</title>
+<meta name="description" content="Extract VAT or sales tax from a gross invoice or add it to a net price at 2026 rates, then see how much an exchange-rate margin and transfer fee cost on a foreign-currency invoice.">
+<link rel="canonical" href="https://ones4u.github.io/freelance-fee-calc/tools/vat-fx-calculator/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Freelance Fee & Tax Calc">
+<meta property="og:title" content="VAT &amp; Sales Tax Reverse Calculator + Currency FX Margin Calculator | Freelance Fee &amp; Tax Calc">
+<meta property="og:description" content="Extract VAT or sales tax from a gross invoice or add it to a net price at 2026 rates, then see how much an exchange-rate margin and transfer fee cost on a foreign-currency invoice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ones4u.github.io/freelance-fee-calc/tools/vat-fx-calculator/">
+<meta name="theme-color" content="#10243e">
+<link rel="icon" href="/freelance-fee-calc/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/freelance-fee-calc/assets/styles.css">
+
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/freelance-fee-calc/">
+      <img class="brand-mark" src="/freelance-fee-calc/assets/favicon.svg" alt="" width="30" height="30">
+      <span class="brand-text">Freelance Fee & Tax Calc</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/freelance-fee-calc/">Home</a>
+      <a href="/freelance-fee-calc/tools/mor-fee-calculator/">MoR fees</a>
+      <a href="/freelance-fee-calc/tools/freelance-rate-calculator/">Rate &amp; buffer</a>
+      <a href="/freelance-fee-calc/tools/vat-fx-calculator/" aria-current="page">VAT &amp; FX</a>
+      <a href="/freelance-fee-calc/about/">About</a>
+      <a href="/freelance-fee-calc/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="/freelance-fee-calc/">Home</a> / Tools / VAT reverse &amp; FX margin calculator</p>
+<section class="page-head">
+  <p class="eyebrow" style="color:var(--teal-dark)">Invoices &amp; currency</p>
+  <h1>Invoice VAT / sales tax reverse calculator &amp; currency conversion margin</h1>
+  <p class="lede">Two jobs on one page. First: extract the VAT or sales tax already sitting inside a gross invoice, or add it to a net price, at the rates in force in the UK, EU countries, Canada and Australia. Second: see how much an exchange-rate margin and transfer fee really cost when a client pays in another currency.</p>
+</section>
+
+<section class="calc" aria-labelledby="vat-calc-title">
+  <h2 id="vat-calc-title">1. VAT / sales tax — add or extract</h2>
+  <div class="calc-grid">
+    <form id="vat-form" novalidate>
+      <div class="row-2">
+        <div class="field">
+          <label for="vat-preset">Country &amp; rate (2026)</label>
+          <select id="vat-preset"></select>
+        </div>
+        <div class="field">
+          <label for="vat-rate">Tax rate</label>
+          <div class="input-suffix"><input type="number" id="vat-rate" min="0" max="99.99" step="0.1" value="20" inputmode="decimal"><span class="suffix">%</span></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="vat-mode">What figure do you have?</label>
+        <select id="vat-mode">
+          <option value="extract">Gross amount (tax included) — extract tax</option>
+          <option value="add">Net amount (tax excluded) — add tax</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="vat-amount" id="vat-amount-label">Gross amount (tax included)</label>
+        <div class="input-suffix"><input type="number" id="vat-amount" min="0" step="0.01" value="120" inputmode="decimal"><span class="suffix" id="vat-currency">GBP</span></div>
+      </div>
+      <p class="note box" id="vat-error" hidden role="alert"></p>
+      <p class="mini-note">Extract: net = gross ÷ (1 + rate ÷ 100); tax = gross − net. Add: tax = net × rate ÷ 100; gross = net + tax.</p>
+    </form>
+
+    <div class="result-box" aria-live="polite">
+      <h3>Breakdown</h3>
+      <div class="big-number"><span id="vat-net-out">100.00</span> <small>net</small></div>
+      <ul class="stat-list">
+        <li><span class="k">Net (tax excluded)</span><span class="v" id="vat-net">—</span></li>
+        <li><span class="k">Tax at <span id="vat-rate-label">20%</span></span><span class="v" id="vat-tax">—</span></li>
+        <li><span class="k">Gross (tax included)</span><span class="v" id="vat-gross">—</span></li>
+        <li><span class="k">Tax as share of gross</span><span class="v" id="vat-share">—</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="calc" aria-labelledby="fx-calc-title">
+  <h2 id="fx-calc-title">2. Foreign-currency invoice — what the FX margin costs</h2>
+  <div class="calc-grid">
+    <form id="fx-form" novalidate>
+      <div class="row-2">
+        <div class="field">
+          <label for="fx-amount">Invoice amount (foreign currency)</label>
+          <input type="number" id="fx-amount" min="0" step="1" value="5000" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="fx-mid">Mid-market rate (home per 1 foreign)</label>
+          <input type="number" id="fx-mid" min="0" step="0.0001" value="1.08" inputmode="decimal">
+          <span class="hint">e.g. 1 EUR = 1.08 USD → enter 1.08.</span>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="fx-margin">Provider's exchange-rate margin</label>
+          <div class="input-suffix"><input type="number" id="fx-margin" min="0" max="50" step="0.05" value="2" inputmode="decimal"><span class="suffix">%</span></div>
+        </div>
+        <div class="field">
+          <label for="fx-offer">…or provider's actual rate (optional)</label>
+          <input type="number" id="fx-offer" min="0" step="0.0001" placeholder="leave blank to use margin" inputmode="decimal">
+          <span class="hint">If filled, this overrides the margin.</span>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="fx-fee-pct">Transfer / platform fee</label>
+          <div class="input-suffix"><input type="number" id="fx-fee-pct" min="0" max="100" step="0.05" value="0.5" inputmode="decimal"><span class="suffix">%</span></div>
+        </div>
+        <div class="field">
+          <label for="fx-fee-fixed">Fixed fee (foreign currency)</label>
+          <input type="number" id="fx-fee-fixed" min="0" step="0.5" value="5" inputmode="decimal">
+        </div>
+      </div>
+      <p class="note box" id="fx-error" hidden role="alert"></p>
+      <p class="mini-note">Received = (invoice − fee) × provider rate. Total cost = value at the mid-market rate − received (spread + fee).</p>
+    </form>
+
+    <div class="result-box" aria-live="polite">
+      <h3>You actually receive</h3>
+      <div class="big-number"><span id="fx-received">—</span></div>
+      <ul class="stat-list">
+        <li><span class="k">Value at mid-market rate</span><span class="v" id="fx-midvalue">—</span></li>
+        <li><span class="k">Rate you actually get</span><span class="v" id="fx-effective-rate">—</span></li>
+        <li><span class="k">Exchange-rate spread cost</span><span class="v" id="fx-spread">—</span></li>
+        <li><span class="k">Fee cost (in home currency)</span><span class="v" id="fx-feecost">—</span></li>
+        <li><span class="k">Total cost</span><span class="v" id="fx-totalcost">—</span></li>
+        <li><span class="k">Total cost as % of invoice value</span><span class="v" id="fx-totalpct">—</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="prose">
+  <h2>VAT and sales-tax rates used (checked 2026-12-21)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Country</th><th>Standard rate</th><th>Reduced / other rates</th><th>Currency</th></tr></thead>
+      <tbody>
+        <tr><td>United Kingdom</td><td>20%</td><td>5%, 0% (zero-rated)</td><td>GBP</td></tr>
+        <tr><td>Germany</td><td>19%</td><td>7%</td><td>EUR</td></tr>
+        <tr><td>France</td><td>20%</td><td>10%, 5.5%, 2.1%</td><td>EUR</td></tr>
+        <tr><td>Spain</td><td>21%</td><td>10%, 4%</td><td>EUR</td></tr>
+        <tr><td>Italy</td><td>22%</td><td>10%, 5%, 4%</td><td>EUR</td></tr>
+        <tr><td>Netherlands</td><td>21%</td><td>9%</td><td>EUR</td></tr>
+        <tr><td>Belgium</td><td>21%</td><td>12%, 6%</td><td>EUR</td></tr>
+        <tr><td>Canada — GST</td><td>5%</td><td>Provincial HST/PST added on top (e.g. Ontario HST 13%)</td><td>CAD</td></tr>
+        <tr><td>Australia — GST</td><td>10%</td><td>GST-free / input-taxed categories</td><td>AUD</td></tr>
+        <tr><td>United States</td><td>0% federal; state &amp; local sales tax (e.g. 8.875% New York City)</td><td>Varies by state, county and city</td><td>USD</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">Checked 2026-12-21 against the European Commission's “VAT rates and rules” table, GOV.UK “VAT rates”, Canada Revenue Agency GST/HST rates and the Australian Taxation Office GST rate. Reduced rates apply only to specific goods and services. Cross-border B2B sales, reverse-charge rules, OSS/IOSS and digital-services thresholds are outside this retail calculation — a merchant of record handles them for you, a processor does not.</p>
+
+  <h2>How to use the FX side</h2>
+  <p>Find the mid-market rate on a reference site (it is the midpoint between the buy and sell price on the interbank market). Enter it with the invoice amount. Then enter the rate your bank, payment provider or platform actually gives you — either as a margin percentage (most banks and Payoneer/Wise-style services quote the margin) or as the actual rate. The calculator splits the cost into two parts:</p>
+  <ul>
+    <li><strong>Exchange-rate spread</strong> — the difference between the mid-market rate and the rate you were given, applied to the amount converted.</li>
+    <li><strong>Fees</strong> — the percentage and fixed charges deducted before conversion.</li>
+  </ul>
+  <p>A “zero-fee” transfer with a 2% margin on €5,000 at 1.08 costs about $105 — usually more than a $5 fee with a 0.4% margin. That is why the total cost line, not the fee line, is the one to compare.</p>
+
+  <h2>Official sources (checked 2026-12-21)</h2>
+  <ul class="source-list">
+    <li>European Commission — <a href="https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm" target="_blank" rel="noopener">VAT rules and rates</a>.</li>
+    <li>GOV.UK — <a href="https://www.gov.uk/vat-rates" target="_blank" rel="noopener">VAT rates</a>.</li>
+    <li>Canada Revenue Agency — <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate.html" target="_blank" rel="noopener">Charge and collect the GST/HST — which rate</a>.</li>
+    <li>Australian Taxation Office — <a href="https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works" target="_blank" rel="noopener">How GST works</a>.</li>
+    <li>UK Financial Conduct Authority — <a href="https://www.fca.org.uk/consumers/compare-remittance-services" target="_blank" rel="noopener">Compare remittance services</a>.</li>
+  </ul>
+
+  <div class="partner-slot">
+    <span class="slot-label">Related tool</span>
+    <h3>Setting the price that produces this invoice?</h3>
+    <p>Use the <a href="/freelance-fee-calc/tools/freelance-rate-calculator/">freelance rate calculator</a> to make sure the invoice covers tax, holidays and buffer, and the <a href="/freelance-fee-calc/tools/mor-fee-calculator/">MoR fee calculator</a> if a platform sells the product for you.</p>
+  </div>
+</div>
+
+<script src="/freelance-fee-calc/assets/calc-core.js" defer></script>
+<script src="/freelance-fee-calc/assets/vat-fx.js" defer></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <p class="footer-title">Freelance Fee & Tax Calc</p>
+      <p class="footer-note">Small, free, browser-based calculators for freelancers and indie software builders. Every calculation runs on your device — nothing you type is sent to a server.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/freelance-fee-calc/">Home</a>
+      <a href="/freelance-fee-calc/about/">About</a>
+      <a href="/freelance-fee-calc/contact/">Contact</a>
+      <a href="/freelance-fee-calc/privacy/">Privacy</a>
+      <a href="/freelance-fee-calc/affiliate-disclosure/">Affiliate disclosure</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© 2026 Freelance Fee & Tax Calc. Educational tools only, not tax, legal or financial advice. Rates checked 2026-12-21 — always confirm with the provider or official source before you price, invoice or pay. Contact: <a href="mailto:frise4u@gmail.com">frise4u@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

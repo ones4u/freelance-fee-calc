@@ -1,0 +1,127 @@
+<p class="crumbs"><a href="/">Home</a> / Tools / MoR &amp; payment fee calculator</p>
+<section class="page-head">
+  <p class="eyebrow" style="color:var(--teal-dark)">Pricing &amp; payouts</p>
+  <h1>MoR &amp; payment fee calculator (Stripe vs Paddle, Polar, Creem, Dodo)</h1>
+  <p class="lede">Enter the price of one sale. See what each payment provider keeps after its percentage fee, fixed fee, international-card surcharge, subscription surcharge and monthly plan — then compare the net payout and the effective fee rate.</p>
+</section>
+
+<section class="calc" aria-labelledby="mor-calc-title">
+  <h2 id="mor-calc-title">Compare payment providers</h2>
+  <div class="calc-grid">
+    <form id="mor-form" novalidate>
+      <div class="row-2">
+        <div class="field">
+          <label for="mor-price">Price per sale</label>
+          <div class="input-suffix"><input type="number" id="mor-price" min="0.01" step="0.01" value="29" inputmode="decimal"><span class="suffix">USD</span></div>
+        </div>
+        <div class="field">
+          <label for="mor-sales">Sales per month</label>
+          <input type="number" id="mor-sales" min="0" step="1" value="100" inputmode="numeric">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="mor-intl">Share of non-US / international cards</label>
+          <div class="input-suffix"><input type="number" id="mor-intl" min="0" max="100" step="1" value="40" inputmode="decimal"><span class="suffix">%</span></div>
+        </div>
+        <div class="field">
+          <label for="mor-polar-plan">Polar plan</label>
+          <select id="mor-polar-plan"></select>
+        </div>
+      </div>
+      <div class="check-row">
+        <input type="checkbox" id="mor-sub">
+        <label for="mor-sub">Subscription billing <span class="hint">Adds the subscription surcharge where a provider charges one (Dodo +0.5%).</span></label>
+      </div>
+      <div class="check-row">
+        <input type="checkbox" id="mor-fx">
+        <label for="mor-fx">Currency conversion needed <span class="hint">Adds Stripe's +1% conversion fee.</span></label>
+      </div>
+      <p class="note box" id="mor-error" hidden role="alert"></p>
+      <p class="mini-note">All amounts in USD. Rates are the providers' published US standard rates checked 2026-12-21. Payout, refund, dispute and currency-conversion fees charged by a provider are noted below but not included in the net figure.</p>
+    </form>
+
+    <div class="result-box" aria-live="polite">
+      <h3>Best net payout</h3>
+      <div class="big-number"><span id="mor-best-name">Paddle</span></div>
+      <p class="note" style="margin-top:.2rem">Highest monthly net after provider fees and plan fees.</p>
+      <ul class="stat-list">
+        <li><span class="k">Net per month</span><span class="v" id="mor-best-net">—</span></li>
+        <li><span class="k">Effective fee rate (incl. plan)</span><span class="v" id="mor-best-rate">—</span></li>
+        <li><span class="k">Monthly revenue</span><span class="v" id="mor-revenue">—</span></li>
+        <li><span class="k">Net per sale at best provider</span><span class="v" id="mor-best-persale">—</span></li>
+        <li><span class="k">Annual net at best provider</span><span class="v" id="mor-best-annual">—</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-head split-head"><h2 style="margin-top:0">All providers, same sale</h2></div>
+  <div class="scroll-x">
+    <table class="result-table" id="mor-table">
+      <thead>
+        <tr>
+          <th scope="col">Provider</th>
+          <th scope="col">Type</th>
+          <th scope="col">Fee / sale</th>
+          <th scope="col">You keep / sale</th>
+          <th scope="col">Monthly fees</th>
+          <th scope="col">Monthly net</th>
+          <th scope="col">Effective rate</th>
+        </tr>
+      </thead>
+      <tbody id="mor-rows"></tbody>
+    </table>
+  </div>
+  <p class="mini-note" id="mor-plan-note"></p>
+</section>
+
+<div class="prose">
+  <h2>Rates used in this calculator (checked 2026-12-21)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Provider</th><th>Base rate (US)</th><th>International cards</th><th>Subscriptions</th><th>Monthly plan</th><th>Who handles VAT / sales tax?</th></tr></thead>
+      <tbody>
+        <tr><td>Stripe</td><td>2.9% + $0.30</td><td>+1.5%</td><td>none listed on payments pricing</td><td>$0</td><td><strong>You</strong> (processor, not MoR)</td></tr>
+        <tr><td>Paddle</td><td>5% + $0.50</td><td>none listed</td><td>none listed</td><td>$0</td><td>Paddle (merchant of record)</td></tr>
+        <tr><td>Polar — Starter</td><td>5% + $0.50</td><td>+1.5%</td><td>none</td><td>$0</td><td>Polar (merchant of record)</td></tr>
+        <tr><td>Polar — Pro</td><td>3.8% + $0.40</td><td>+1.5%</td><td>none</td><td>$20</td><td>Polar (merchant of record)</td></tr>
+        <tr><td>Polar — Growth</td><td>3.6% + $0.35</td><td>+1.5%</td><td>none</td><td>$100</td><td>Polar (merchant of record)</td></tr>
+        <tr><td>Polar — Scale</td><td>3.4% + $0.30</td><td>+1.5%</td><td>none</td><td>$400</td><td>Polar (merchant of record)</td></tr>
+        <tr><td>Creem</td><td>3.9% + $0.40</td><td>none ("no international card fees")</td><td>none</td><td>$0</td><td>Creem (merchant of record)</td></tr>
+        <tr><td>Dodo Payments</td><td>4% + $0.40</td><td>+1.5%</td><td>+0.5%</td><td>$0</td><td>Dodo (merchant of record)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">Checked 2026-12-21 against Stripe, Paddle, Polar, Creem and Dodo Payments pricing pages and independent comparison pages updated December 2026. Polar: organisations created on or after 27 May 2026 get Starter pricing (older organisations may keep an Early Member rate). Stripe's own account-country rate varies outside the US; UK, EU and other accounts should substitute their local Stripe pricing.</p>
+
+  <h2>Merchant of record vs payment processor</h2>
+  <p>A <strong>payment processor</strong> like Stripe charges the card and pays you. You remain the seller, so registering for VAT or sales tax, calculating it at checkout and filing returns are your responsibility. A <strong>merchant of record</strong> (Paddle, Polar, Creem, Dodo Payments) buys the product from you and sells it to the buyer: it calculates and remits VAT and sales tax in the buyer's country and pays you your net share. That is the main reason its percentage is higher — and the reason a solo founder selling to 50 countries often picks an MoR even though the headline rate looks worse.</p>
+  <p>That is also why the Stripe row looks cheaper than it is: on a $29 sale to a German buyer, Stripe's fee is about 2.9% + 1.5% + $0.30 = <strong>$1.58</strong> before any currency conversion, but you still have to account for 19% German VAT and file a return. The 19% is not a fee — it is the buyer's money — but the administration is real, and Stripe Tax adds its own charge. Compare the rows with that in mind.</p>
+
+  <h2>What the calculator leaves out</h2>
+  <ul>
+    <li><strong>Payout fees.</strong> Creem charges 7 USD/EUR or 1% (whichever is higher) per bank payout; Polar passes through Stripe Connect payout fees (0.25% + 25¢ per payout, plus cross-border and inactivity fees); Paddle charges $15 / €15 / £15 for SWIFT wires in a different currency; Dodo charges $5 for payouts under $1,000 and $25 for USD SWIFT.</li>
+    <li><strong>Disputes and refunds.</strong> Polar charges $15 per dispute; Dodo charges $30 per dispute and $1 per refund; Stripe charges a $15 dispute fee.</li>
+    <li><strong>Alternative payment methods.</strong> Dodo adds 3% for PayPal and buy-now-pay-later; ACH is 0.8% capped at $5 on Stripe; SEPA/ACH on Dodo replaces the card fee at 1.5% capped at $15/€15.</li>
+    <li><strong>Currency conversion on payouts.</strong> Paddle can apply a conversion margin of up to 1.5% when paying out in a different currency; Stripe charges 1% when conversion is required.</li>
+    <li><strong>Your own tax on the income.</strong> The "you keep" figure is before your own income tax and company tax. Use the <a href="/tools/freelance-rate-calculator/">freelance rate calculator</a> to add your tax reserve.</li>
+  </ul>
+
+  <h2>Official sources (checked 2026-12-21)</h2>
+  <ul class="source-list">
+    <li>Stripe — <a href="https://stripe.com/payments/pricing" target="_blank" rel="noopener">Payments pricing</a> (2.9% + $0.30 domestic US; +1.5% international; +1% currency conversion).</li>
+    <li>Paddle — <a href="https://www.paddle.com/pricing" target="_blank" rel="noopener">Pricing</a> (5% + $0.50).</li>
+    <li>Polar — <a href="https://polar.sh/pricing" target="_blank" rel="noopener">Pricing</a> (Starter, Pro, Growth and Scale plans; international card surcharge).</li>
+    <li>Creem — <a href="https://www.creem.io/pricing" target="_blank" rel="noopener">Pricing</a> (3.9% + $0.40; payout fees).</li>
+    <li>Dodo Payments — <a href="https://dodopayments.com/pricing" target="_blank" rel="noopener">Pricing</a> (4% + $0.40 US cards; international and subscription surcharges).</li>
+  </ul>
+
+  <div class="partner-slot">
+    <span class="slot-label">Related tool</span>
+    <h3>Need to set a price that covers tax and holidays?</h3>
+    <p>Use the <a href="/tools/freelance-rate-calculator/">freelance rate &amp; tax buffer calculator</a> to turn a target take-home income into an hourly, daily and weekly rate. Partner links will be placed here once affiliate programmes are active — see the <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </div>
+</div>
+
+<script src="/assets/calc-core.js" defer></script>
+<script src="/assets/mor.js" defer></script>

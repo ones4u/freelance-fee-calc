@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Global Calc Hub logo">
+  <rect width="64" height="64" rx="14" fill="#10243e"/>
+  <rect x="14" y="16" width="36" height="32" rx="5" fill="none" stroke="#f2a93b" stroke-width="3"/>
+  <path d="M22 27h8M22 35h8M22 43h2M32 27h10M32 35h10M38 43h4" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="44" cy="43" r="2.4" fill="#f2a93b"/>
+</svg>
