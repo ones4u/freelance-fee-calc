@@ -197,6 +197,10 @@ def build():
         if asset.is_file():
             shutil.copy2(asset, DIST / "assets" / asset.name)
 
+    # Files in src/static (e.g. Google Search Console verification) are published at the site root.
+    if (SRC / "static").exists():
+        shutil.copytree(SRC / "static", DIST, dirs_exist_ok=True)
+
     urls = [f"{ORIGIN}{p}" for p in PAGES] + [f"{ORIGIN}/404.html"]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for url in urls:
