@@ -104,7 +104,7 @@ LAYOUT = """<!DOCTYPE html>
 <meta property="og:url" content="{origin}{path}">
 <meta name="theme-color" content="#10243e">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/styles.css?v=20261221">
 {extra_head}
 </head>
 <body class="{body_class}">
