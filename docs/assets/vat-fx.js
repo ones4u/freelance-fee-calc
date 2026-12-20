@@ -137,8 +137,7 @@
       fxOut.midvalue.textContent = fmt(res.grossAtMid);
       fxOut.rate.textContent = fmt(res.appliedRate, 4) + " (" + fmt(res.marginPct, 2) + "% margin)";
       fxOut.spread.textContent = fmt(res.spreadCost);
-      fxOut.feeCost.textContent = "";
-      fxOut.feeCost.textContent = fmt(res.feeCostInTarget);
+      fxOut.feecost.textContent = fmt(res.feeCostInTarget);
       fxOut.total.textContent = fmt(res.totalCost);
       fxOut.pct.textContent = fmt(res.totalCostPct, 2) + "%";
     }
