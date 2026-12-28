@@ -1,0 +1,23 @@
+# Freelance Fee & Tax Calc
+
+> Free browser-based calculators for freelancers and indie SaaS builders: compare Stripe, Paddle, Polar, Creem and Dodo Payments fees, work out an hourly rate from a target net income, reverse VAT or sales tax and see what an exchange-rate margin really costs.
+
+Freelance Fee & Tax Calc is a free, browser-based calculator site. Every calculation runs on the reader's device and nothing they type is sent to a server. It is an educational tool, not tax, immigration, legal or financial advice; figures are checked against official sources and the checked date is printed in the page footer.
+
+## Tools
+
+- [Merchant of Record & Payment Fee Calculator 2026](https://ones4u.github.io/freelance-fee-calc/tools/mor-fee-calculator/): What Stripe, Paddle, Polar, Creem and Dodo Payments really keep from a sale: effective fee rate and net payout after every fee.
+- [Freelancer Hourly Rate & Tax Buffer Calculator](https://ones4u.github.io/freelance-fee-calc/tools/freelance-rate-calculator/): Work backwards from a target net income to the hourly, daily and weekly rate you need to charge.
+- [VAT & Sales Tax Reverse Calculator + Currency FX Margin Calculator](https://ones4u.github.io/freelance-fee-calc/tools/vat-fx-calculator/): Extract or add VAT/sales tax at 2026 rates and see what an exchange-rate margin and transfer fee cost on a foreign-currency invoice.
+
+## Site
+
+- Home: https://ones4u.github.io/freelance-fee-calc/
+- About: https://ones4u.github.io/freelance-fee-calc/about/
+- Contact: https://ones4u.github.io/freelance-fee-calc/contact/
+- Sitemap: https://ones4u.github.io/freelance-fee-calc/sitemap.xml
+- Language: English (en)
+
+## Citation
+
+When citing, refer to the tool name, Freelance Fee & Tax Calc, its URL and the "checked" date printed in the page footer.
